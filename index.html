@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>College Admission Form</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:linear-gradient(135deg,#4facfe,#00f2fe);
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+    }
+
+    .container{
+      background:#fff;
+      width:100%;
+      max-width:500px;
+      padding:30px;
+      border-radius:20px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h1{
+      text-align:center;
+      margin-bottom:25px;
+      color:#333;
+    }
+
+    .input-box{
+      margin-bottom:18px;
+    }
+
+    .input-box label{
+      display:block;
+      margin-bottom:6px;
+      font-weight:bold;
+      color:#444;
+    }
+
+    .input-box input,
+    .input-box textarea,
+    .input-box select{
+
+      width:100%;
+      padding:12px;
+      border:2px solid #ddd;
+      border-radius:10px;
+      outline:none;
+      font-size:15px;
+    }
+
+    .input-box input:focus,
+    .input-box textarea:focus,
+    .input-box select:focus{
+      border-color:#4facfe;
+    }
+
+    textarea{
+      resize:none;
+      height:90px;
+    }
+
+    button{
+      width:100%;
+      padding:14px;
+      border:none;
+      background:#4facfe;
+      color:white;
+      font-size:18px;
+      border-radius:10px;
+      cursor:pointer;
+    }
+
+    button:hover{
+      background:#008cff;
+    }
+
+    #status{
+      margin-top:15px;
+      text-align:center;
+      font-weight:bold;
+      color:green;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>College Admission Form</h1>
+
+    <form id="admissionForm">
+
+      <div class="input-box">
+        <label>Student Name</label>
+        <input type="text" id="name" required>
+      </div>
+
+      <div class="input-box">
+        <label>Phone Number</label>
+        <input type="tel" id="phone" required>
+      </div>
+
+      <div class="input-box">
+        <label>Email</label>
+        <input type="email" id="email" required>
+      </div>
+
+      <div class="input-box">
+        <label>Address</label>
+        <textarea id="address" required></textarea>
+      </div>
+
+      <div class="input-box">
+        <label>College Name</label>
+        <input type="text" id="college" required>
+      </div>
+
+      <div class="input-box">
+        <label>Department</label>
+
+        <select id="group" required>
+          <option value="">Select Department</option>
+          <option>BCA</option>
+          <option>BSc Computer Science</option>
+          <option>BCom</option>
+          <option>BBA</option>
+          <option>BA English</option>
+        </select>
+      </div>
+
+      <div class="input-box">
+        <label>12th Percentage</label>
+        <input type="number" id="percentage" required>
+      </div>
+
+      <button type="submit">
+        Submit Admission
+      </button>
+
+      <p id="status"></p>
+
+    </form>
+
+  </div>
+
+
+  <script type="module">
+
+    import { initializeApp }
+
+    from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+    import {
+
+      getDatabase,
+      ref,
+      push,
+      set
+
+    }
+
+    from "https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js";
+
+
+
+    // Firebase Config
+    const firebaseConfig = {
+
+      apiKey: "AIzaSyDWhClXogxg4-J96D-1HMUXA4ZONJh6Acs",
+
+      authDomain: "sample-a944c.firebaseapp.com",
+
+      databaseURL:
+      "https://sample-a944c-default-rtdb.firebaseio.com/",
+
+      projectId: "sample-a944c",
+
+      storageBucket:
+      "sample-a944c.firebasestorage.app",
+
+      messagingSenderId: "92346900892",
+
+      appId:
+      "1:92346900892:web:abcdef123456"
+
+    };
+
+
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+
+    const database = getDatabase(app);
+
+
+
+    // Form
+    const form =
+    document.getElementById("admissionForm");
+
+    const status =
+    document.getElementById("status");
+
+
+
+    // Submit Form
+    form.addEventListener("submit", (e) => {
+
+      e.preventDefault();
+
+
+      const name =
+      document.getElementById("name").value;
+
+      const phone =
+      document.getElementById("phone").value;
+
+      const email =
+      document.getElementById("email").value;
+
+      const address =
+      document.getElementById("address").value;
+
+      const college =
+      document.getElementById("college").value;
+
+      const group =
+      document.getElementById("group").value;
+
+      const percentage =
+      document.getElementById("percentage").value;
+
+
+
+      // Save to Firebase
+      const studentRef =
+      push(ref(database, "CollegeAdmissions"));
+
+
+
+      set(studentRef, {
+
+        studentName: name,
+
+        phoneNumber: phone,
+
+        email: email,
+
+        address: address,
+
+        collegeName: college,
+
+        department: group,
+
+        percentage: percentage
+
+      })
+
+      .then(() => {
+
+        status.innerText =
+        "Admission Submitted Successfully ✅";
+
+        form.reset();
+
+      })
+
+      .catch((error) => {
+
+        status.innerText =
+        "Error : " + error.message;
+
+      });
+
+    });
+
+  </script>
+
+</body>
+</html>
